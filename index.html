@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Gretle Jade Espinosa — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="index.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<!-- <style>
+  :root{
+    --bg:#0b0d12;
+    --surface:#12151c;
+    --surface-2:#181c25;
+    --border:#252a36;
+    --text:#eef0f5;
+    --muted:#9aa3b2;
+    --primary:#c9a86a;
+    --primary-2:#e8c98a;
+    --accent:#7dd3fc;
+    --radius:18px;
+    --shadow:0 20px 60px -20px rgba(0,0,0,.6);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Inter',sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;z-index:-1;
+    background:
+      radial-gradient(800px 500px at 80% -10%, rgba(201,168,106,.12), transparent 60%),
+      radial-gradient(700px 500px at -10% 30%, rgba(125,211,252,.08), transparent 60%);
+  }
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .container{max-width:1100px;margin:0 auto;padding:0 24px}
+
+  /* NAV */
+  nav{
+    position:sticky;top:0;z-index:50;
+    backdrop-filter:blur(14px);
+    background:rgba(11,13,18,.7);
+    border-bottom:1px solid var(--border);
+  }
+  .nav-wrap{display:flex;align-items:center;justify-content:space-between;padding:18px 24px;max-width:1100px;margin:0 auto}
+  .logo{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;letter-spacing:.5px}
+  .logo span{color:var(--primary)}
+  .nav-links{display:flex;gap:28px}
+  .nav-links a{font-size:.92rem;color:var(--muted);transition:color .2s}
+  .nav-links a:hover{color:var(--primary)}
+  .menu-btn{display:none;background:none;border:none;color:var(--text);font-size:1.5rem;cursor:pointer}
+
+  /* HERO */
+  .hero{padding:90px 0 70px;text-align:center}
+  .avatar-wrap{
+    position:relative;width:180px;height:180px;margin:0 auto 28px;
+    border-radius:50%;
+    padding:4px;
+    background:linear-gradient(135deg,var(--primary),var(--accent));
+    box-shadow:var(--shadow);
+  }
+  .avatar-wrap img{
+    width:100%;height:100%;border-radius:50%;object-fit:cover;
+    border:4px solid var(--bg);
+  }
+  .badge{
+    display:inline-block;padding:6px 14px;border-radius:999px;
+    background:var(--surface-2);border:1px solid var(--border);
+    color:var(--muted);font-size:.8rem;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:18px;
+  }
+  h1{
+    font-family:'Playfair Display',serif;
+    font-size:clamp(2.2rem,5vw,3.6rem);
+    line-height:1.1;font-weight:700;margin-bottom:14px;
+  }
+  h1 .accent{
+    background:linear-gradient(135deg,var(--primary),var(--primary-2));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .role{color:var(--muted);font-size:1.1rem;max-width:620px;margin:0 auto 28px}
+  .cta-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .btn{
+    padding:12px 22px;border-radius:12px;font-size:.95rem;font-weight:500;
+    transition:transform .2s, box-shadow .2s;cursor:pointer;border:none;
+    display:inline-flex;align-items:center;gap:8px;
+  }
+  .btn-primary{background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#1a1408}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 30px -10px rgba(201,168,106,.5)}
+  .btn-ghost{background:var(--surface);color:var(--text);border:1px solid var(--border)}
+  .btn-ghost:hover{border-color:var(--primary);color:var(--primary)}
+
+  /* SECTIONS */
+  section{padding:70px 0}
+  .section-title{
+    font-family:'Playfair Display',serif;font-size:2rem;margin-bottom:8px;
+  }
+  .section-sub{color:var(--muted);margin-bottom:38px}
+  .section-head{text-align:center;margin-bottom:44px}
+
+  /* ABOUT */
+  .about-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:40px;align-items:center}
+  .about-img{
+    border-radius:var(--radius);overflow:hidden;aspect-ratio:4/5;
+    background:var(--surface-2);box-shadow:var(--shadow);
+  }
+  .about-img img{width:100%;height:100%;object-fit:cover}
+  .about-text p{color:var(--muted);margin-bottom:16px}
+  .stats{display:flex;gap:24px;margin-top:24px;flex-wrap:wrap}
+  .stat{flex:1;min-width:120px;padding:18px;background:var(--surface);border:1px solid var(--border);border-radius:14px;text-align:center}
+  .stat h3{font-family:'Playfair Display',serif;color:var(--primary);font-size:1.8rem}
+  .stat p{font-size:.85rem;color:var(--muted)}
+
+  /* SKILLS */
+  .skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+  .skill{
+    padding:16px 18px;background:var(--surface);border:1px solid var(--border);
+    border-radius:12px;font-size:.92rem;display:flex;align-items:center;gap:10px;
+    transition:all .25s;
+  }
+  .skill:hover{transform:translateY(-3px);border-color:var(--primary);background:var(--surface-2)}
+  .skill .dot{width:8px;height:8px;border-radius:50%;background:var(--primary)}
+
+  /* EXPERIENCE */
+  .timeline{position:relative;padding-left:30px}
+  .timeline::before{
+    content:"";position:absolute;left:8px;top:8px;bottom:8px;width:2px;
+    background:linear-gradient(to bottom,var(--primary),transparent);
+  }
+  .tl-item{position:relative;margin-bottom:34px;padding:22px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius)}
+  .tl-item::before{
+    content:"";position:absolute;left:-30px;top:28px;width:14px;height:14px;
+    border-radius:50%;background:var(--primary);box-shadow:0 0 0 4px var(--bg);
+  }
+  .tl-date{color:var(--primary);font-size:.85rem;font-weight:500;margin-bottom:6px}
+  .tl-role{font-size:1.15rem;font-weight:600;margin-bottom:2px}
+  .tl-company{color:var(--muted);font-size:.95rem;margin-bottom:10px;font-style:italic}
+  .tl-item ul{padding-left:18px;color:var(--muted);font-size:.92rem}
+  .tl-item ul li{margin-bottom:4px}
+
+  /* TESTIMONIALS */
+  .testimonials{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  .testimonial{
+    padding:28px;background:var(--surface);border:1px solid var(--border);
+    border-radius:var(--radius);position:relative;transition:all .25s;
+  }
+  .testimonial:hover{border-color:var(--primary);background:var(--surface-2)}
+  .testimonial::before{
+    content:"“";position:absolute;top:12px;left:18px;
+    font-family:'Playfair Display',serif;font-size:3.5rem;color:var(--primary);opacity:.3;line-height:1;
+  }
+  .testimonial p{
+    color:var(--muted);font-size:.95rem;line-height:1.7;margin-bottom:18px;padding-top:20px;
+  }
+  .testimonial .client{display:flex;align-items:center;gap:12px}
+  .testimonial .client-avatar{
+    width:44px;height:44px;border-radius:50%;object-fit:cover;
+    border:2px solid var(--border);
+  }
+  .testimonial .client-name{font-weight:600;color:var(--text);font-size:.95rem}
+  .testimonial .client-role{font-size:.85rem;color:var(--muted)}
+
+  /* CONTACT */
+  .contact-card{
+    background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+    padding:40px;text-align:center;box-shadow:var(--shadow);
+  }
+  .contact-list{display:flex;flex-direction:column;gap:14px;margin-top:24px;align-items:center}
+  .contact-list a{
+    display:inline-flex;align-items:center;gap:10px;color:var(--muted);
+    padding:10px 18px;border-radius:10px;transition:all .2s;
+  }
+  .contact-list a:hover{color:var(--primary);background:var(--surface-2)}
+  .references{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px}
+  .ref-card{padding:18px;background:var(--surface);border:1px solid var(--border);border-radius:12px;text-align:left}
+  .ref-card strong{display:block;color:var(--primary);margin-bottom:4px}
+  .ref-card span{font-size:.85rem;color:var(--muted);display:block;margin-bottom:6px}
+  .ref-card a{font-size:.85rem;color:var(--accent);word-break:break-all}
+
+  footer{padding:30px 0;text-align:center;color:var(--muted);font-size:.85rem;border-top:1px solid var(--border)}
+
+  @media(max-width:768px){
+    .nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--surface);padding:20px;border-bottom:1px solid var(--border)}
+    .nav-links.open{display:flex}
+    .menu-btn{display:block}
+    .about-grid{grid-template-columns:1fr}
+    .testimonials{grid-template-columns:1fr}
+    .references{grid-template-columns:1fr}
+    .hero{padding:60px 0 40px}
+  }
+
+  /* Reveal animation */
+  .reveal{opacity:0;transform:translateY(20px);transition:all .7s ease}
+  .reveal.visible{opacity:1;transform:none}
+</style> -->
+</head>
+<body>
+
+<nav>
+  <div class="nav-wrap">
+    <div class="logo">Gretle<span>.</span></div>
+    <div class="nav-links" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#testimonials">Testimonials</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <button class="menu-btn" onclick="document.getElementById('navLinks').classList.toggle('open')">☰</button>
+  </div>
+</nav>
+
+<header class="hero container">
+  <div class="avatar-wrap">
+    <!-- EDIT: Replace avatar.jpg with your own photo -->
+    <img id="avatar" src="avatar.jpg" alt="Gretle Jade Espinosa"
+         onerror="this.src='https://i.pravatar.cc/300?img=47'">
+  </div>
+  <div class="badge">Virtual Assistant • Executive Support</div>
+  <h1>Hi, I'm <span class="accent">Gretle Jade Espinosa</span></h1>
+  <p class="role">A detail-oriented and reliable professional supporting clients, managing operations, and delivering accurate results — on time, every time.</p>
+  <div class="cta-row">
+    <a class="btn btn-primary" href="#contact">Get in Touch →</a>
+    <a class="btn btn-ghost" href="#experience">View Experience</a>
+  </div>
+</header>
+
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-img reveal">
+        <!-- EDIT: Replace about.jpg with your own photo -->
+        <img id="aboutImg" src="about.jpg" alt="About me"
+             onerror="this.src='https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=600'">
+      </div>
+      <div class="about-text reveal">
+        <h2 class="section-title">About Me</h2>
+        <p class="section-sub">Get to know me a little better</p>
+        <p>I am a detail-oriented and reliable professional with experience supporting clients and managing multiple tasks. I stay organized, work well under pressure, and deliver accurate results on time.</p>
+        <p>I adapt quickly to new tools and workflows, maintain clear communication, and consistently provide value to any team I work with.</p>
+        <div class="stats">
+          <div class="stat"><h3>6+</h3><p>Years Experience</p></div>
+          <div class="stat"><h3>3</h3><p>Companies</p></div>
+          <div class="stat"><h3>100%</h3><p>Client Focus</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="container">
+    <div class="section-head reveal">
+      <h2 class="section-title">Skills & Expertise</h2>
+      <p class="section-sub">Tools and talents I bring to every project</p>
+    </div>
+    <div class="skills-grid">
+      <div class="skill reveal"><span class="dot"></span>Executive Assistant</div>
+      <div class="skill reveal"><span class="dot"></span>Healthcare Virtual Assistant</div>
+      <div class="skill reveal"><span class="dot"></span>Medical Receptionist & Scheduler</div>
+      <div class="skill reveal"><span class="dot"></span>Social Media Manager</div>
+      <div class="skill reveal"><span class="dot"></span>Lead Generation Specialist</div>
+      <div class="skill reveal"><span class="dot"></span>Appointment Setter</div>
+      <div class="skill reveal"><span class="dot"></span>Team Leader</div>
+      <div class="skill reveal"><span class="dot"></span>Customer Service (Calls / Email / Chat)</div>
+      <div class="skill reveal"><span class="dot"></span>GoHighLevel</div>
+      <div class="skill reveal"><span class="dot"></span>Axiscare</div>
+      <div class="skill reveal"><span class="dot"></span>WellSky / ClearCare</div>
+      <div class="skill reveal"><span class="dot"></span>RingCentral</div>
+      <div class="skill reveal"><span class="dot"></span>Quo</div>
+      <div class="skill reveal"><span class="dot"></span>Microsoft Office & Google Workspace</div>
+      <div class="skill reveal"><span class="dot"></span>Google Calendar</div>
+      <div class="skill reveal"><span class="dot"></span>Multitasking & Time Management</div>
+      <div class="skill reveal"><span class="dot"></span>Detail-Oriented & Reliable</div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="container">
+    <div class="section-head reveal">
+      <h2 class="section-title">Work Experience</h2>
+      <p class="section-sub">A timeline of my professional journey</p>
+    </div>
+    <div class="timeline">
+      <div class="tl-item reveal">
+        <div class="tl-date">May 2024 — November 2025</div>
+        <div class="tl-role">Healthcare Virtual Assistant — Homecare Scheduler (Medical Receptionist & Scheduler Assistant)</div>
+        <div class="tl-company">Senior Helpers</div>
+        <ul>
+          <li>Managed inbound and outbound calls, emails, and messages from patients in a professional manner.</li>
+          <li>Scheduled, rescheduled, and confirmed appointments using online scheduling systems.</li>
+          <li>Maintained and updated patient records in EMR/EHR platforms.</li>
+          <li>Handled patient inquiries, basic billing questions, and follow-ups remotely.</li>
+          <li>Managed cancellations, waitlists, and urgent scheduling requests efficiently.</li>
+          <li>Ensured accuracy and confidentiality of sensitive patient information.</li>
+          <li>Assisted with data entry, report preparation, and documentation.</li>
+        </ul>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-date">March 2023 — April 2024</div>
+        <div class="tl-role">Executive Assistant · Manager · Lead Generation Specialist</div>
+        <div class="tl-company">GlowMedia.US & User-Generated Content (UGC)</div>
+        <ul>
+          <li>Created and managed user-generated content (UGC) for TikTok, Instagram, and Facebook.</li>
+          <li>Assisted in planning and scheduling engaging content aligned with brand goals.</li>
+          <li>Supported executives with daily operations, lead generation, and appointment setting.</li>
+        </ul>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-date">June 2019 — February 2023</div>
+        <div class="tl-role">Customer Service Representative & Team Support</div>
+        <div class="tl-company">Ibex Global Solutions PH</div>
+        <ul>
+          <li>Handle customer calls and resolve inquiries efficiently</li>
+          <li>Provide support for account, billing, and service concerns</li>
+          <li>Assist in sales conversion and meet performance targets</li>
+          <li>Document customer interactions accurately in the system</li>
+          <li>Maintain good customer satisfaction through quality service</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="testimonials">
+  <div class="container">
+    <div class="section-head reveal">
+      <h2 class="section-title">Client Testimonials</h2>
+      <p class="section-sub">What people say about working with me</p>
+    </div>
+    <div class="testimonials">
+      <div class="testimonial reveal">
+        <p>Gretle handled our front-desk operations with incredible professionalism. She kept every schedule organized and our clients always felt welcomed. A true asset to the team.</p>
+        <div class="client">
+          <!-- EDIT: Replace client1.jpg with a photo, or remove the img tag -->
+          <img class="client-avatar" src="client1.jpg" alt="Client"
+               onerror="this.style.display='none'">
+          <div>
+            <div class="client-name">Operations Manager</div>
+            <div class="client-role">Senior Helpers</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial reveal">
+        <p>As our Executive Assistant, Gretle managed calendars, ran campaigns, and kept our lead pipeline flowing smoothly. She’s proactive, reliable, and gets things done without being asked twice.</p>
+        <div class="client">
+          <img class="client-avatar" src="client2.jpg" alt="Client"
+               onerror="this.style.display='none'">
+          <div>
+            <div class="client-name">Founder & CEO</div>
+            <div class="client-role">GlowMedia.US</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial reveal">
+        <p>Gretle’s lead generation work directly boosted our appointment bookings. Her follow-up consistency and friendly tone turned cold leads into loyal patients. Highly recommended.</p>
+        <div class="client">
+          <img class="client-avatar" src="client3.jpg" alt="Client"
+               onerror="this.style.display='none'">
+          <div>
+            <div class="client-name">Operation Manager</div>
+            <div class="client-role">Ibex Global Solutions</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial reveal">
+        <p>Over four years, Gretle proved herself as one of our most dependable reps. She handled high call volumes with patience, maintained flawless records, and always supported her teammates.</p>
+        <div class="client">
+          <img class="client-avatar" src="client4.jpg" alt="Client"
+               onerror="this.style.display='none'">
+          <div>
+            <div class="client-name">Team Supervisor</div>
+            <div class="client-role">Ibex Global Solutions</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <div class="section-head reveal">
+      <h2 class="section-title">Let's Connect</h2>
+      <p class="section-sub">Open to new opportunities and collaborations</p>
+    </div>
+    <div class="contact-card reveal">
+      <h3 style="font-family:'Playfair Display',serif;font-size:1.5rem;margin-bottom:6px">Get in touch</h3>
+      <p style="color:var(--muted)">I'd love to hear from you.</p>
+      <div class="contact-list">
+        <a href="mailto:gretlejade@gmail.com">✉️ gretlejade@gmail.com</a>
+        <a href="tel:+639067441495">📞 +63 906 744 1495</a>
+        <a href="#">📍 KM 4 San Antonio Bajada, Davao City</a>
+      </div>
+
+      <h3 style="font-family:'Playfair Display',serif;font-size:1.2rem;margin-top:34px;color:var(--primary)">References</h3>
+      <div class="references">
+        <div class="ref-card">
+          <strong>Ernie Reponte</strong>
+          <span>Ibex Global · Manager</span>
+          <a href="mailto:ernieiireponte@gmail.com">ernieiireponte@gmail.com</a>
+        </div>
+        <div class="ref-card">
+          <strong>Darwin Niperos</strong>
+          <span>Gabtech Solutions · Manager</span>
+          <a href="mailto:darwin@gabtechglobal.com">darwin@gabtechglobal.com</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © <span id="year"></span> Gretle Jade Espinosa · Built with care.
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Close mobile menu on link click
+  document.querySelectorAll('.nav-links a').forEach(a=>{
+    a.addEventListener('click',()=>document.getElementById('navLinks').classList.remove('open'));
+  });
+
+  // Reveal on scroll
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); }
+    });
+  },{threshold:0.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // cannot inspect element, view source, or open dev tools
+  document.addEventListener('contextmenu', function(e) {
+  e.preventDefault();
+});
+
+// Disable specific key combinations
+document.addEventListener('keydown', function(e) {
+  // Disable F12
+  if (e.keyCode === 123) {
+    e.preventDefault();
+    return false;
+  }
+  // Disable Ctrl+Shift+I (Inspect)
+  if (e.ctrlKey && e.shiftKey && e.keyCode === 73) {
+    e.preventDefault();
+    return false;
+  }
+  // Disable Ctrl+Shift+J (Console)
+  if (e.ctrlKey && e.shiftKey && e.keyCode === 74) {
+    e.preventDefault();
+    return false;
+  }
+  // Disable Ctrl+U (View Source)
+  if (e.ctrlKey && e.keyCode === 85) {
+    e.preventDefault();
+    return false;
+  }
+});
+
+// Continuously trigger the debugger to prevent access to dev tools
+setInterval(function() {
+  debugger;
+}, 100);
+
+</script>
+</body>
+</html>
